@@ -1,1 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.app-tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: 240px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 7px;
+  color: #fff;
+  background: #1d2b45;
+  box-shadow: 0 8px 22px rgba(18, 30, 52, .2);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+}

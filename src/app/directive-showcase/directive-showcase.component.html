@@ -1,0 +1,89 @@
+<section class="showcase-shell" aria-labelledby="showcase-title">
+  <header class="showcase-heading">
+    <div>
+      <p class="eyebrow">CUSTOM DIRECTIVES · 02</p>
+      <h1 id="showcase-title">Small interactions, thoughtfully built by Syed Haseeb.</h1>
+      <p class="heading-copy">Reusable Angular directives for secure forms and helpful navigation.</p>
+    </div>
+    <span class="status-pill"><span aria-hidden="true"></span> Interactive examples</span>
+  </header>
+
+  <nav class="demo-navbar" aria-label="Workspace navigation">
+    <a class="brand" href="#" (click)="$event.preventDefault()">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      Northstar
+    </a>
+    <div class="nav-links">
+      <a *ngFor="let item of navigationItems"
+         href="#"
+         (click)="$event.preventDefault()"
+         [class.active]="item.label === 'Overview'"
+         [appTooltip]="item.tooltip"
+         appTooltipPosition="bottom">
+        {{ item.label }}
+      </a>
+    </div>
+    <button class="profile-button"
+            type="button"
+            appTooltip="Your account and profile settings"
+            appTooltipPosition="bottom"
+            aria-label="Open profile menu"><a href="https://www.linkedin.com/in/syed-rawas-haseeb/">Rawas</a></button>
+  </nav>
+
+  <div class="demo-grid">
+    <article class="demo-card password-card">
+      <div class="card-topline">
+        <span class="icon-tile lock-icon" aria-hidden="true">●</span>
+        <span class="directive-label">FORM CONTROL</span>
+      </div>
+      <h2>Password visibility</h2>
+      <p class="card-description">Let people verify their entry without exposing passwords by default.</p>
+
+      <label class="field-label" for="demo-password">Password</label>
+      <div class="password-field">
+        <input style="font-size: 17px;" #passwordInput
+               id="demo-password"
+               class="password-input"
+               type="password"
+               value="Northstar!2025"
+               autocomplete="current-password">
+        <button class="visibility-button"
+                type="button"
+                [appPasswordToggle]="passwordInput">Show</button>
+      </div>
+      <p class="helper-text"><span aria-hidden="true">✓</span> Use at least 12 characters with a mix of symbols.</p>
+      <div class="feature-note">
+        <span class="note-check" aria-hidden="true">✓</span>
+        Accessible toggle · keyboard friendly · no form state changes
+      </div>
+    </article>
+
+    <article class="demo-card tooltip-card">
+      <div class="card-topline">
+        <span class="icon-tile tip-icon" aria-hidden="true">i</span>
+        <span class="directive-label">CONTEXTUAL HELP</span>
+      </div>
+      <h2>Navigation tooltips</h2>
+      <p class="card-description">Hover or keyboard-focus a navigation item to see its context.</p>
+
+      <div class="preview-label">LIVE NAVIGATION PREVIEW</div>
+      <div class="mini-navbar" aria-hidden="true">
+        <span class="mini-brand"><span class="mini-mark">N</span> Northstar</span>
+        <span class="mini-active">Overview</span>
+        <span>Projects</span>
+        <span>Team</span>
+        <span class="mini-avatar">JD</span>
+      </div>
+      <p class="tooltip-hint"><span class="hint-dot" aria-hidden="true"></span> Try hovering or tabbing through the navigation above.</p>
+      <div class="feature-note">
+        <span class="note-check" aria-hidden="true">✓</span>
+        Focus and hover · Escape to dismiss · viewport-aware positioning
+      </div>
+    </article>
+  </div>
+
+  <footer class="showcase-footer">
+    <span>BUILT WITH ANGULAR DIRECTIVES</span>
+    <span><span class="footer-dot" aria-hidden="true"></span> Lightweight, reusable, accessible</span>
+  </footer>
+</section>
